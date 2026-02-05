@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Bloom - Beauty & Balance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-purple: #8e44ad;
+            --primary-teal: #16a085;
+            --accent-gold: #f39c12;
+            --light-bg: #f8f9fa;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-purple);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-teal);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(142, 68, 173, 0.7), rgba(22, 160, 133, 0.7)), url('https://i.postimg.cc/ZRhpJf8H/hero1.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-gold);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e67e22;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-purple);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--light-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-purple);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-image {
+            flex: 1;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary-teal);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            color: var(--primary-purple);
+            margin-bottom: 15px;
+        }
+        
+        .service-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .service-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-teal);
+            margin-bottom: 15px;
+        }
+        
+        /* Team Section */
+        .team {
+            padding: 100px 0;
+            background-color: var(--light-bg);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .team-member {
+            text-align: center;
+        }
+        
+        .member-image {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 5px solid var(--white);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .member-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .member-info h3 {
+            font-size: 1.3rem;
+            color: var(--primary-purple);
+            margin-bottom: 5px;
+        }
+        
+        .member-info p {
+            color: var(--primary-teal);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .member-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .member-social a {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .member-social a:hover {
+            color: var(--primary-purple);
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 100px 0;
+        }
+        
+        .product-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: var(--white);
+            border: 1px solid var(--primary-purple);
+            color: var(--primary-purple);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--primary-purple);
+            color: var(--white);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent-gold);
+            color: var(--white);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-content h3 {
+            font-size: 1.2rem;
+            color: var(--primary-purple);
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-teal);
+            margin-bottom: 15px;
+        }
+        
+        .product-rating {
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+        
+        /* Blog Section */
+        .blog {
+            padding: 100px 0;
+            background-color: var(--light-bg);
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .blog-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .blog-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .blog-card:hover .blog-image img {
+            transform: scale(1.1);
+        }
+        
+        .blog-content {
+            padding: 25px;
+        }
+        
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .blog-content h3 {
+            font-size: 1.3rem;
+            color: var(--primary-purple);
+            margin-bottom: 15px;
+        }
+        
+        .blog-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        
+        .read-more {
+            color: var(--primary-teal);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.3s;
+        }
+        
+        .read-more:hover {
+            color: var(--primary-purple);
+        }
+        
+        .read-more i {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+        }
+        
+        .contact-content {
+            display: flex;
+            gap: 50px;
+            margin-top: 60px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-purple);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .contact-details h3 {
+            font-size: 1.2rem;
+            color: var(--primary-purple);
+            margin-bottom: 5px;
+        }
+        
+        .contact-details p {
+            color: var(--text-light);
+        }
+        
+        .contact-form {
+            flex: 1;
+            background-color: var(--light-bg);
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .hipaa-notice {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 15px;
+            padding: 10px;
+            background-color: rgba(142, 68, 173, 0.1);
+            border-radius: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-purple);
+            color: var(--white);
+            padding: 70px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-gold);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column p {
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s, padding-left 0.3s;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-gold);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Modal for Service Details */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 10px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 30px;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        .modal-close:hover {
+            color: var(--primary-purple);
+        }
+        
+        /* Payment Options */
+        .payment-options {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .payment-option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 30px;
+            background-color: var(--white);
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-content {
+                flex-direction: column;
+            }
+            
+            .about-image,
+            .contact-info,
+            .contact-form {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: left 0.3s;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .container {
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="https://z-cdn-media.chatglm.cn/files/272dc8a9-cbcf-4044-a092-2163c89e4694.png?auth_key=1870304897-c6bedd64b97f41268921847df7dea1cd-0-db7b455735a95eedea2e722eae68db01" alt="Grand Bloom Logo">
+                    Grand Bloom
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Beauty & Balance</h1>
+                <p>Transform your body and soul with our luxurious spa treatments</p>
+                <a href="#services" class="btn">Our Services</a>
+                <a href="#contact" class="btn btn-outline">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Grand Bloom</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://i.postimg.cc/g2ZxrV2k/about.jpg" alt="About Grand Bloom">
+                </div>
+                <div class="about-text">
+                    <h3>Your Sanctuary for Beauty & Wellness</h3>
+                    <p>At Grand Bloom, we believe in the transformative power of self-care. Our spa is designed to be a sanctuary where you can escape the stresses of daily life and emerge feeling refreshed, renewed, and balanced.</p>
+                    <p>With over 15 years of experience in the beauty and wellness industry, our team of certified professionals is dedicated to providing you with the highest quality treatments tailored to your unique needs.</p>
+                    <p>From advanced body sculpting techniques to rejuvenating facial treatments, we combine cutting-edge technology with time-honored wellness practices to deliver exceptional results.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://i.postimg.cc/WpyprdKZ/Body-Sculpting.jpg" alt="Body Sculpting">
+                    </div>
+                    <div class="service-content">
+                        <h3>Body Sculpting</h3>
+                        <p>Advanced non-invasive treatments to contour and sculpt your body, helping you achieve your ideal silhouette.</p>
+                        <div class="service-price">Starting at $150</div>
+                        <button class="btn service-btn" data-service="body-sculpting">View Details</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://i.postimg.cc/cJT0JCwZ/Facial-Treatments.jpg" alt="Facial Treatments">
+                    </div>
+                    <div class="service-content">
+                        <h3>Facial Treatments</h3>
+                        <p>Customized facials using premium products to address your specific skin concerns and reveal your natural glow.</p>
+                        <div class="service-price">Starting at $80</div>
+                        <button class="btn service-btn" data-service="facial-treatments">View Details</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://i.postimg.cc/2j1bPNNf/Waxing-Services.jpg" alt="Waxing Services">
+                    </div>
+                    <div class="service-content">
+                        <h3>Waxing Services</h3>
+                        <p>Professional waxing treatments for smooth, hair-free skin using gentle techniques and high-quality products.</p>
+                        <div class="service-price">Starting at $25</div>
+                        <button class="btn service-btn" data-service="waxing-services">View Details</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://i.postimg.cc/q7mq5jmx/Wellness-Therapies.jpg" alt="Wellness Therapies">
+                    </div>
+                    <div class="service-content">
+                        <h3>Wellness Therapies</h3>
+                        <p>Holistic treatments to balance your mind, body, and spirit, promoting overall well-being and relaxation.</p>
+                        <div class="service-price">Starting at $100</div>
+                        <button class="btn service-btn" data-service="wellness-therapies">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet Our Team</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://i.postimg.cc/5981Hsws/Sarah-Johnson.jpg" alt="Team Member">
+                    </div>
+                    <div class="member-info">
+                        <h3>Sarah Johnson</h3>
+                        <p>Founder & Lead Esthetician</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://i.postimg.cc/zvrsS1nV/Emily-Rodriguez.jpg" alt="Team Member">
+                    </div>
+                    <div class="member-info">
+                        <h3>Emily Rodriguez</h3>
+                        <p>Body Sculpting Specialist</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://i.postimg.cc/8kdQkjGG/Jessica-Chen.jpg" alt="Team Member">
+                    </div>
+                    <div class="member-info">
+                        <h3>Jessica Chen</h3>
+                        <p>Wellness Therapist</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://i.postimg.cc/76gcLQpL/Amanda-Taylor.jpg" alt="Team Member">
+                    </div>
+                    <div class="member-info">
+                        <h3>Amanda Taylor</h3>
+                        <p>Skincare Expert</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Products</h2>
+            </div>
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="all">All Products</button>
+                <button class="filter-btn" data-filter="skincare">Skincare</button>
+                <button class="filter-btn" data-filter="body">Body Care</button>
+                <button class="filter-btn" data-filter="wellness">Wellness</button>
+            </div>
+            <div class="products-grid">
+                <div class="product-card" data-category="skincare">
+                    <div class="product-image">
+                        <img src="https://i.postimg.cc/vm1TC5Ck/Radiance-Serum.jpg" alt="Product">
+                        <div class="product-badge">Bestseller</div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Radiance Serum</h3>
+                        <div class="product-price">$65.00</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <button class="btn">Add to Cart</button>
+                        <div class="payment-options">
+                            <div class="payment-option">AfterPay</div>
+                            <div class="payment-option">Klarna</div>
+                            <div class="payment-option">Affirm</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="body">
+                    <div class="product-image">
+                        <img src="https://i.postimg.cc/028QPTLk/Detox-Body-Wrap.jpg" alt="Product">
+                    </div>
+                    <div class="product-content">
+                        <h3>Detox Body Wrap</h3>
+                        <div class="product-price">$45.00</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <button class="btn">Add to Cart</button>
+                        <div class="payment-options">
+                            <div class="payment-option">AfterPay</div>
+                            <div class="payment-option">Klarna</div>
+                            <div class="payment-option">Affirm</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="wellness">
+                    <div class="product-image">
+                        <img src="https://i.postimg.cc/dQ9sHWLt/Balance-Essential-Oil-Blend.jpg" alt="Product">
+                        <div class="product-badge">New</div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Balance Essential Oil Blend</h3>
+                        <div class="product-price">$35.00</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <button class="btn">Add to Cart</button>
+                        <div class="payment-options">
+                            <div class="payment-option">AfterPay</div>
+                            <div class="payment-option">Klarna</div>
+                            <div class="payment-option">Affirm</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" data-category="skincare">
+                    <div class="product-image">
+                        <img src="https://i.postimg.cc/5tv1wghj/Hydration-Mask.jpg" alt="Product">
+                    </div>
+                    <div class="product-content">
+                        <h3>Hydration Mask</h3>
+                        <div class="product-price">$55.00</div>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <button class="btn">Add to Cart</button>
+                        <div class="payment-options">
+                            <div class="payment-option">AfterPay</div>
+                            <div class="payment-option">Klarna</div>
+                            <div class="payment-option">Affirm</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog" id="blog">
+        <div class="container">
+            <div class="section-title">
+                <h2>From Our Blog</h2>
+            </div>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://i.postimg.cc/1zTBZcXX/Regular-Body-Sculpting.jpg" alt="Blog Post">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> May 15, 2023</span>
+                            <span><i class="far fa-user"></i> Sarah Johnson</span>
+                        </div>
+                        <h3>The Benefits of Regular Body Sculpting</h3>
+                        <p>Discover how consistent body sculpting treatments can help you achieve and maintain your ideal physique...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://i.postimg.cc/sDStHxnK/Skincare-Essentials.jpg" alt="Blog Post">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> May 8, 2023</span>
+                            <span><i class="far fa-user"></i> Emily Rodriguez</span>
+                        </div>
+                        <h3>Summer Skincare Essentials</h3>
+                        <p>Prepare your skin for the summer months with these essential skincare tips and product recommendations...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://i.postimg.cc/FHCgjgjT/Mind-Body-Connection.jpg" alt="Blog Post">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> April 30, 2023</span>
+                            <span><i class="far fa-user"></i> Jessica Chen</span>
+                        </div>
+                        <h3>Finding Balance: Mind & Body Connection</h3>
+                        <p>Explore the profound connection between mental wellness and physical health in our latest blog post...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Location</h3>
+                            <p>1234 Wellness Way<br>Sacramento, CA 95818</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p>(916) 555-1234</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>info@grandbloomspa.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Hours</h3>
+                            <p>Monday - Friday: 9am - 8pm<br>Saturday: 9am - 6pm<br>Sunday: 10am - 5pm</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Interested Service</label>
+                            <select id="service" name="service">
+                                <option value="">Select a Service</option>
+                                <option value="body-sculpting">Body Sculpting</option>
+                                <option value="facial-treatments">Facial Treatments</option>
+                                <option value="waxing-services">Waxing Services</option>
+                                <option value="wellness-therapies">Wellness Therapies</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                        <div class="hipaa-notice">
+                            <strong>HIPAA Notice:</strong> Please do not share sensitive medical information through this form. Private health details will be collected during your secure, HIPAA-compliant intake process.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                    <div class="footer-column">
+                        <div class="logo">
+                        <img src="https://z-cdn-media.chatglm.cn/files/272dc8a9-cbcf-4044-a092-2163c89e4694.png?auth_key=1870304897-c6bedd64b97f41268921847df7dea1cd-0-db7b455735a95eedea2e722eae68db01" alt="Grand Bloom Logo">
+                        <h4 style="color:#fff;">Grand Bloom</h4>
+                    </div>
+                    <p>Your sanctuary for beauty and wellness. Transform your body and soul with our luxurious spa treatments.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Body Sculpting</a></li>
+                        <li><a href="#">Facial Treatments</a></li>
+                        <li><a href="#">Waxing Services</a></li>
+                        <li><a href="#">Wellness Therapies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Policies</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Refund & Cancellation Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">HIPAA Compliance</a></li>
+                        <li><a href="#">Legal Policies</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Grand Bloom. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Service Details Modal -->
+    <div class="modal" id="service-modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 id="modal-title">Service Details</h2>
+            <div id="modal-body">
+                <!-- Service details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Service details modal
+        const serviceModal = document.getElementById('service-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const modalClose = document.querySelector('.modal-close');
+
+        // Service details data
+        const serviceDetails = {
+            'body-sculpting': {
+                title: 'Body Sculpting',
+                content: `
+                    <p>Our advanced body sculpting treatments use cutting-edge technology to contour and reshape your body without surgery or downtime.</p>
+                    <h3>What to Expect:</h3>
+                    <ul>
+                        <li>Initial consultation to assess your goals</li>
+                        <li>Customized treatment plan</li>
+                        <li>Non-invasive procedures with minimal discomfort</li>
+                        <li>Gradual results over several weeks</li>
+                    </ul>
+                    <h3>Treatment Options:</h3>
+                    <ul>
+                        <li>Cryolipolysis - $250 per session</li>
+                        <li>Radiofrequency - $200 per session</li>
+                        <li>Ultrasound Cavitation - $180 per session</li>
+                        <li>Laser Lipo - $300 per session</li>
+                    </ul>
+                    <p>Most clients see optimal results after 6-8 sessions. Package deals available.</p>
+                    <button class="btn">Book Consultation</button>
+                `
+            },
+            'facial-treatments': {
+                title: 'Facial Treatments',
+                content: `
+                    <p>Our customized facial treatments address your specific skin concerns using premium products and advanced techniques.</p>
+                    <h3>Our Facial Options:</h3>
+                    <ul>
+                        <li>Classic European Facial - $80 (60 min)</li>
+                        <li>Deep Cleansing Facial - $100 (75 min)</li>
+                        <li>Anti-Aging Facial - $120 (90 min)</li>
+                        <li>Acne Treatment Facial - $90 (75 min)</li>
+                        <li>Brightening Facial - $110 (75 min)</li>
+                        <li>Hydrafacial - $150 (60 min)</li>
+                    </ul>
+                    <h3>What's Included:</h3>
+                    <ul>
+                        <li>Skin analysis</li>
+                        <li>Deep cleansing</li>
+                        <li>Exfoliation</li>
+                        <li>Extractions (if needed)</li>
+                        <li>Massage</li>
+                        <li>Mask treatment</li>
+                        <li>Moisturizer and SPF</li>
+                    </ul>
+                    <button class="btn">Book Appointment</button>
+                `
+            },
+            'waxing-services': {
+                title: 'Waxing Services',
+                content: `
+                    <p>Professional waxing treatments for smooth, hair-free skin using gentle techniques and high-quality products.</p>
+                    <h3>Waxing Services:</h3>
+                    <ul>
+                        <li>Eyebrow - $20</li>
+                        <li>Lip - $15</li>
+                        <li>Chin - $15</li>
+                        <li>Full Face - $45</li>
+                        <li>Underarms - $25</li>
+                        <li>Full Arms - $45</li>
+                        <li>Half Arms - $30</li>
+                        <li>Bikini - $35</li>
+                        <li>Brazilian - $65</li>
+                        <li>Full Legs - $65</li>
+                        <li>Half Legs - $40</li>
+                    </ul>
+                    <h3>Before Your Appointment:</h3>
+                    <ul>
+                        <li>Let hair grow to at least 1/4 inch</li>
+                        <li>Avoid sun exposure 24 hours before</li>
+                        <li>Exfoliate the day before (not the day of)</li>
+                        <li>Do not apply lotions on the day of your appointment</li>
+                    </ul>
+                    <button class="btn">Book Appointment</button>
+                `
+            },
+            'wellness-therapies': {
+                title: 'Wellness Therapies',
+                content: `
+                    <p>Holistic treatments to balance your mind, body, and spirit, promoting overall well-being and relaxation.</p>
+                    <h3>Our Wellness Services:</h3>
+                    <ul>
+                        <li>Swedish Massage - $100 (60 min) / $140 (90 min)</li>
+                        <li>Deep Tissue Massage - $120 (60 min) / $160 (90 min)</li>
+                        <li>Hot Stone Massage - $130 (60 min) / $170 (90 min)</li>
+                        <li>Aromatherapy Massage - $110 (60 min) / $150 (90 min)</li>
+                        <li>Reflexology - $80 (60 min)</li>
+                        <li>Reiki Healing - $90 (60 min)</li>
+                        <li>Cupping Therapy - $100 (60 min)</li>
+                    </ul>
+                    <h3>Benefits of Wellness Therapies:</h3>
+                    <ul>
+                        <li>Stress reduction</li>
+                        <li>Improved circulation</li>
+                        <li>Enhanced immune function</li>
+                        <li>Better sleep quality</li>
+                        <li>Reduced muscle tension</li>
+                        <li>Emotional balance</li>
+                    </ul>
+                    <button class="btn">Book Appointment</button>
+                `
+            }
+        };
+
+        // Service buttons
+        document.querySelectorAll('.service-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const service = this.getAttribute('data-service');
+                const details = serviceDetails[service];
+                
+                modalTitle.textContent = details.title;
+                modalBody.innerHTML = details.content;
+                serviceModal.style.display = 'flex';
+            });
+        });
+
+        // Close modal
+        modalClose.addEventListener('click', function() {
+            serviceModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target === serviceModal) {
+                serviceModal.style.display = 'none';
+            }
+        });
+
+        // Product filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                productCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Here you would normally submit the form data to a server
+            // For demonstration, we'll just show an alert
+            alert('Thank you for your message! We will get back to you soon.');
+            
+            // Reset the form
+            this.reset();
+        });
+
+        // Add to cart functionality
+        document.querySelectorAll('.product-card .btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const productName = this.parentElement.querySelector('h3').textContent;
+                const productPrice = this.parentElement.querySelector('.product-price').textContent;
+                
+                // Here you would normally add the product to a shopping cart
+                // For demonstration, we'll just show an alert
+                alert(`${productName} (${productPrice}) has been added to your cart.`);
+            });
+        });
+    </script>
+</body>
+</html>
